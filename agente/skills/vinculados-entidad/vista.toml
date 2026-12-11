@@ -1,0 +1,65 @@
+# Presentación de buscar_vinculados_entidad en la interfaz (streamlit/vistas.py, tipo "ficha").
+# Textos en inglés: el jurado del hackathon habla inglés. Los datos (nombres, objetos) van como en SECOP.
+tipo = "ficha"
+titulo = "Linked suppliers at the same agency"
+filas = "contratos"
+nota = """A signal to review, not a conclusion. Companies in the same corporate group often share \
+contacts and contract with the same agencies, and a shared contact can be a common accountant or \
+office. Check SECOP before drawing conclusions."""
+
+[conexiones]
+etiqueta = "Show connections"
+ayuda = "The two suppliers, what links them, the agencies they share and their contracts."
+alto = 520
+
+[prioridad]
+etiqueta = "Review priority: {prioridad}"
+# El dato viene en español (alta, media, baja): nombres para mostrar y color de cada uno.
+nombres = { alta = "high", media = "medium", baja = "low" }
+colores = { alta = "red", media = "orange", baja = "gray" }
+
+# La frase se arma con estas plantillas a partir de los datos de la ficha; no la redacta el modelo.
+[frases]
+principal = "{a} and {b} registered {vinculos}, and both hold contracts with {entidades}: {n} {contratos} in total."
+contrato = ["contract", "contracts"]   # singular, plural
+otras = "{n} more"                     # entidades que no caben en la frase
+max_entidades = 3
+
+[frases.vinculos]
+email = "the same email ({valor_parcial})"
+phone = "the same phone number ({valor_parcial})"
+address = "the same address ({valor_parcial})"
+representative = "the same legal representative ({nombre}, ID {documento_parcial})"
+
+[[columnas]]
+campo = "fecha_firma"
+etiqueta = "Signed"
+tipo = "texto"
+
+[[columnas]]
+campo = "entidad"
+etiqueta = "Agency"
+tipo = "texto"
+
+[[columnas]]
+campo = "proveedor"
+etiqueta = "Supplier"
+tipo = "texto"
+
+[[columnas]]
+campo = "objeto"
+etiqueta = "Description"
+tipo = "texto"
+ancho = "large"
+
+[[columnas]]
+campo = "valor"
+etiqueta = "Value (COP)"
+tipo = "numero"
+formato = "localized"
+
+[[columnas]]
+campo = "url_secop"
+etiqueta = "SECOP"
+tipo = "enlace"
+texto = "Open"

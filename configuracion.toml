@@ -1,0 +1,50 @@
+# Parámetros del radar. Los umbrales son puntos de partida (PLAN) y se pueden ajustar sin tocar código.
+
+[contacto]
+# Un contacto compartido por MÁS de este número de proveedores se marca como "gestor"
+# (contador, gestor documental, tramitador...) y se excluye de la alerta.
+umbral_gestor = 5
+
+[senales]
+# Fuerza relativa de cada tipo de vínculo entre dos proveedores: email > phone > address.
+# "representative" (persona identificada por documento) queda al nivel del email; ajustable.
+fuerza = { email = 3, representative = 3, phone = 2, address = 1 }
+# La alerta exige entidad en común. Nivel "alta" si coinciden al menos este número de señales distintas.
+senales_para_nivel_alto = 2
+
+[prioridad]
+# Prioridad de revisión de una señal (se dice "prioridad", nunca "riesgo"):
+#   alta  si coinciden al menos senales.senales_para_nivel_alto tipos de vínculo distintos;
+#   media si el vínculo más fuerte tiene fuerza >= fuerza_media (email, representative, phone);
+#   baja  en otro caso (solo dirección).
+fuerza_media = 2
+
+[concentracion]
+# Un proveedor que recibe MÁS de este porcentaje del valor contratado por una entidad en el año.
+umbral_porcentaje = 40
+# Solo entidades con al menos este número de contratos: con pocos, cualquier proveedor concentra.
+min_contratos_entidad = 10
+
+[fraccionamiento]
+# Contratos de la misma entidad y el mismo proveedor, firmados a no más de `dias` uno de otro,
+# cuyo objeto se parece al menos `similitud_minima`. Escala de Relate: vector.similarity.cosine
+# devuelve (1 + coseno) / 2, de 0 a 1 (ortogonales = 0,5); 0,9 equivale a un coseno de 0,8.
+dias = 60
+similitud_minima = 0.9
+# Grupos (contratos unidos por parecido y cercanía) con al menos este número de contratos.
+min_contratos = 3
+# No cuentan los contratos cuya justificación de la modalidad contiene alguno de estos textos
+# (convenios entre entidades públicas). Tampoco los lotes de un mismo proceso (en la consulta).
+excluir_justificacion = ["Interadministrativos"]
+
+# Antecedente de sanción: sin ventana de tiempo (decisión del 2026-11-14). Se señalan todos los
+# contratos firmados después de la firmeza de cualquier sanción registrada; la alerta muestra
+# la fecha de la sanción y los años transcurridos para que quien revisa juzgue su vigencia.
+
+[agente]
+# Modelo de OpenAI para el chat: OPENIA_LLM_MODEL (entorno o .env) manda; este es el respaldo.
+modelo = "gpt-6-luna"
+# Máximo de contratos que devuelve la búsqueda vectorial del agente.
+max_resultados = 25
+# Máximo de filas que devuelve una consulta Cypher del agente (consultar_grafo).
+max_filas_cypher = 50

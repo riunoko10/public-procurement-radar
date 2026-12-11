@@ -1,0 +1,58 @@
+# Presentación de buscar_fraccionamiento en la interfaz (streamlit/vistas.py, tipo "linea_tiempo").
+# Textos en inglés: el jurado del hackathon habla inglés. Los datos (nombres, objetos) van como en SECOP.
+tipo = "linea_tiempo"
+titulo = "Possible contract splitting"
+filas = "contratos"
+nota = """A signal to review, not a conclusion. Recurring supplies, different sites or programs, and \
+separate competitive tenders can explain similar contracts with the same supplier. Check SECOP."""
+
+[encabezado]
+etiqueta = "{n_contratos} similar contracts in {dias} days"
+color = "orange"
+
+[frases]
+principal = "{entidad} signed {n} contracts for very similar purposes with {proveedor} between {desde} and {hasta} ({dias} days), for {valor} in total. Procurement method: {modalidades}."
+sin_modalidad = "not recorded"
+
+# Gráfico de cada ficha: fecha de firma contra valor.
+[grafico]
+x = "Signing date"
+y = "Value (COP)"
+alto = 220
+formato_fecha = "%b %d"   # d3-time-format: mes abreviado y día (Apr 11)
+marcas = 8                # número aproximado de fechas en el eje
+margen = 24               # píxeles a los lados para que los puntos de los extremos no queden en el borde
+tooltip = [
+  { campo = "contrato", etiqueta = "Contract" },
+  { campo = "fecha_firma", etiqueta = "Signed" },
+  { campo = "valor", etiqueta = "Value (COP)" },
+  { campo = "objeto", etiqueta = "Description" },
+]
+
+[[columnas]]
+campo = "fecha_firma"
+etiqueta = "Signed"
+tipo = "texto"
+
+[[columnas]]
+campo = "objeto"
+etiqueta = "Description"
+tipo = "texto"
+ancho = "large"
+
+[[columnas]]
+campo = "modalidad"
+etiqueta = "Procurement method"
+tipo = "texto"
+
+[[columnas]]
+campo = "valor"
+etiqueta = "Value (COP)"
+tipo = "numero"
+formato = "localized"
+
+[[columnas]]
+campo = "url_secop"
+etiqueta = "SECOP"
+tipo = "enlace"
+texto = "Open"

@@ -1,0 +1,55 @@
+# Presentación de buscar_concentracion en la interfaz (streamlit/vistas.py, tipo "barras").
+# Textos en inglés: el jurado del hackathon habla inglés. Los datos (nombres, objetos) van como en SECOP.
+tipo = "barras"
+titulo = "Supplier concentration"
+filas = "contratos"
+nota = """A signal to review, not a conclusion. The percentage is of what the agency contracted with \
+companies in 2025. Banks, public utilities, insurers or a single large works contract explain many cases."""
+
+[encabezado]
+etiqueta = "{porcentaje:.0f} % of the agency's spending"
+color = "orange"
+
+[frases]
+principal = "{proveedor} received {porcentaje} % of what {entidad} contracted with companies in 2025: {valor} of {valor_entidad}, in {n} of its {n_entidad} contracts."
+un_contrato = " All of it comes from a single contract."
+
+# Gráfico de todas las fichas: porcentaje por proveedor y entidad, con el umbral.
+[grafico]
+x = "Share of the agency's contracted value (%)"
+umbral = "Signal threshold (%)"
+ancho_etiquetas = 420   # píxeles para "proveedor · entidad" en el eje
+tooltip = [
+  { campo = "proveedor", etiqueta = "Supplier" },
+  { campo = "entidad", etiqueta = "Agency" },
+  { campo = "porcentaje", etiqueta = "Percentage" },
+  { campo = "contratos", etiqueta = "Contracts" },
+]
+
+[[columnas]]
+campo = "fecha_firma"
+etiqueta = "Signed"
+tipo = "texto"
+
+[[columnas]]
+campo = "objeto"
+etiqueta = "Description"
+tipo = "texto"
+ancho = "large"
+
+[[columnas]]
+campo = "modalidad"
+etiqueta = "Procurement method"
+tipo = "texto"
+
+[[columnas]]
+campo = "valor"
+etiqueta = "Value (COP)"
+tipo = "numero"
+formato = "localized"
+
+[[columnas]]
+campo = "url_secop"
+etiqueta = "SECOP"
+tipo = "enlace"
+texto = "Open"

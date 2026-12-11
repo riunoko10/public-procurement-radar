@@ -1,0 +1,54 @@
+# Presentación de los resultados de buscar_contratos_similares en la interfaz (streamlit/vistas.py).
+# Textos en inglés: el jurado del hackathon habla inglés. Los datos (nombres, objetos) van como en SECOP.
+tipo = "tabla"
+titulo = "Contracts found in the graph"
+
+# tipo de columna: texto, numero (formato de st.column_config.NumberColumn) o enlace.
+[[columnas]]
+campo = "score"
+etiqueta = "Similarity"
+tipo = "numero"
+formato = "%.3f"
+
+[[columnas]]
+campo = "contrato"
+etiqueta = "Contract"
+tipo = "texto"
+
+[[columnas]]
+campo = "entidad"
+etiqueta = "Agency"
+tipo = "texto"
+
+[[columnas]]
+campo = "proveedor"
+etiqueta = "Supplier"
+tipo = "texto"
+
+[[columnas]]
+campo = "proveedor_documento"
+etiqueta = "Supplier tax ID (NIT)"
+tipo = "texto"
+
+[[columnas]]
+campo = "valor"
+etiqueta = "Value (COP)"
+tipo = "numero"
+formato = "localized"
+
+[[columnas]]
+campo = "fecha_firma"
+etiqueta = "Signed"
+tipo = "texto"
+
+[[columnas]]
+campo = "objeto"
+etiqueta = "Description"
+tipo = "texto"
+ancho = "large"
+
+[[columnas]]
+campo = "url_secop"
+etiqueta = "SECOP"
+tipo = "enlace"
+texto = "Open"

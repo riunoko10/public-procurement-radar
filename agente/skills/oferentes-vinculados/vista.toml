@@ -1,0 +1,64 @@
+# Presentación de buscar_oferentes_vinculados en la interfaz (streamlit/vistas.py, tipo "ficha").
+# Textos en inglés: el jurado del hackathon habla inglés. Los datos (nombres, objetos) van como en SECOP.
+tipo = "ficha"
+titulo = "Linked bidders"
+# Campo de cada ficha con la lista de filas de la tabla.
+filas = "procesos"
+# Advertencia fija bajo cada ficha.
+nota = """A signal to review, not a conclusion. Companies in the same corporate group (for example, \
+a life insurer and a general insurer) often share contacts and bid together, especially in tenders \
+split into lots. Check SECOP before drawing conclusions."""
+
+# Interruptor bajo cada ficha que dibuja el patrón en el grafo (grafo/visualizar.py::SUBGRAFOS, según
+# el campo "senal" del resultado). Se arma solo al activarlo: el HTML pesa ~4 MB.
+[conexiones]
+etiqueta = "Show connections"
+ayuda = "The two suppliers, what links them, the tenders they share with their agency and the contracts they won."
+alto = 520
+
+[prioridad]
+etiqueta = "Review priority: {prioridad}"
+# El dato viene en español (alta, media, baja): nombres para mostrar y color de cada uno.
+nombres = { alta = "high", media = "medium", baja = "low" }
+colores = { alta = "red", media = "orange", baja = "gray" }
+
+# La frase se arma con estas plantillas a partir de los datos de la ficha; no la redacta el modelo.
+[frases]
+principal = "{a} and {b} bid on {n} {procesos} together and registered {vinculos}."
+proceso = ["tender", "tenders"]   # singular, plural
+ganados = "{nombre} won {n}"
+ganadores = " Of those tenders, {lista}."
+ninguno = " Neither of them won those tenders."
+
+[frases.vinculos]
+email = "the same email ({valor_parcial})"
+phone = "the same phone number ({valor_parcial})"
+address = "the same address ({valor_parcial})"
+representative = "the same legal representative ({nombre}, ID {documento_parcial})"
+
+[[columnas]]
+campo = "fecha"
+etiqueta = "Published"
+tipo = "texto"
+
+[[columnas]]
+campo = "entidad"
+etiqueta = "Agency"
+tipo = "texto"
+
+[[columnas]]
+campo = "nombre"
+etiqueta = "Tender"
+tipo = "texto"
+ancho = "large"
+
+[[columnas]]
+campo = "ganador"
+etiqueta = "Winner"
+tipo = "texto"
+
+[[columnas]]
+campo = "url_secop"
+etiqueta = "SECOP"
+tipo = "enlace"
+texto = "Open"

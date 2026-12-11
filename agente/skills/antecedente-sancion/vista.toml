@@ -1,0 +1,53 @@
+# Presentación de buscar_antecedentes_sancion en la interfaz (streamlit/vistas.py, tipo "ficha").
+# Textos en inglés: el jurado del hackathon habla inglés. "Antecedente de sanción" = "prior sanction record".
+tipo = "ficha"
+titulo = "Prior sanction records"
+filas = "contratos"
+nota = """A record to review, not a disqualification. Sanctions come from the SECOP I "Multas y Sanciones" \
+dataset, which records almost no cases after 2022; a contractual fine does not bar a company from \
+contracting. Check SECOP."""
+
+# Sin prioridad: el encabezado se arma con los campos de la ficha.
+[encabezado]
+etiqueta = "Prior sanction record from {fecha_sancion}"
+color = "violet"
+
+[frases]
+principal = "{proveedor} has {n_sanciones} prior sanction {antecedentes} in SECOP I ({lista}) and signed {n} {contratos} afterwards, for {valor} in total. The first one came {anios} years after the sanction of {fecha_sancion}."
+antecedente = ["record", "records"]
+contrato = ["contract", "contracts"]
+sancion = "final on {fecha}, {valor}"
+
+[[columnas]]
+campo = "fecha_firma"
+etiqueta = "Signed"
+tipo = "texto"
+
+[[columnas]]
+campo = "entidad"
+etiqueta = "Agency"
+tipo = "texto"
+
+[[columnas]]
+campo = "objeto"
+etiqueta = "Description"
+tipo = "texto"
+ancho = "large"
+
+[[columnas]]
+campo = "valor"
+etiqueta = "Value (COP)"
+tipo = "numero"
+formato = "localized"
+
+[[columnas]]
+campo = "anios_desde_sancion"
+etiqueta = "Years since sanction"
+tipo = "numero"
+formato = "%.1f"
+
+[[columnas]]
+campo = "url_secop"
+etiqueta = "SECOP"
+tipo = "enlace"
+texto = "Open"

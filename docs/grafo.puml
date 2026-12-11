@@ -1,0 +1,143 @@
+@startuml grafo
+' Graph model in Relate. Source: docs/diccionario_datos.md, grafo/esquema.py and grafo/cargar.py
+title Public procurement radar: graph model (SECOP II, Cundinamarca 2025)
+
+hide circle
+hide methods
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam linetype ortho
+skinparam class {
+  BackgroundColor #F7F9FC
+  BorderColor #3B5B92
+  ArrowColor #3B5B92
+  FontStyle bold
+}
+skinparam note {
+  BackgroundColor #FFF8E1
+  BorderColor #C9A227
+}
+
+class Municipality <<node>> {
+  <b>code</b> : text <<unique key>>
+  name : text
+  department : text
+}
+
+class Agency <<node>> {
+  <b>agency_id</b> : text (NIT) <<unique key>>
+  name : text
+  government_level : text
+}
+
+class Tender <<node>> {
+  <b>id</b> : text (CO1.BDOS) <<unique key>>
+  procedure_id : text (CO1.REQ)
+  reference : text
+  name : text
+  procurement_method : text
+  base_price : number
+  published_on : date
+  year : integer
+  lot_count : integer
+  status : text
+  bidder_count : integer
+  secop_url : text
+}
+
+class Contract <<node>> {
+  <b>id</b> : text <<unique key>>
+  description : text
+  description_search : text <<full text>>
+  value : number
+  signed_on : date <<index>>
+  year : integer
+  procurement_method : text
+  status : text
+  secop_url : text
+  entity_id : text
+  tender_id : text
+  embedding : vector(768, FLOAT32) <<vector>>
+}
+
+class Supplier <<node>> {
+  <b>document_id</b> : text (NIT) <<unique key>>
+  secop_code : text
+  document_type : text
+  name : text
+  created_on : date
+  company_type : text
+  is_sme : boolean
+  is_consortium : boolean
+}
+
+class LegalRepresentative <<node>> {
+  <b>document_id</b> : text (hash or NIT) <<unique key>>
+  document_masked : text
+  document_type : text
+  is_company : boolean
+  has_document : boolean
+  name : text
+}
+
+class Contact <<node>> {
+  <b>id</b> : text (hash) <<unique key>>
+  contact_type : text <<index>>
+  value_masked : text
+  supplier_count : integer
+  is_intermediary : boolean
+}
+
+class Sanction <<node>> {
+  <b>id</b> : text <<unique key>>
+  date : date
+  amount : number
+  reason : text
+  url : text
+}
+
+Agency --> Municipality : LOCATED_IN
+Supplier --> Municipality : LOCATED_IN
+Agency --> Tender : PUBLISHED
+Agency --> Contract : AWARDED
+Tender --> Contract : RESULTED_IN
+Supplier --> Tender : BID_ON\n{bid_id, value, date, direct_invitation}
+Supplier --> Tender : APPLIED_TO\n{date}
+Contract --> Supplier : AWARDED_TO
+LegalRepresentative --> Supplier : REPRESENTS\n{contracts : integer}
+Supplier --> Contact : HAS_CONTACT
+Supplier --> Sanction : HAS_SANCTION_RECORD
+
+note right of Contract
+  <b>contract_embedding</b> (vector, cosine)
+  on embedding; filters: year, entity_id.
+  Only description is embedded.
+  <b>contract_description_text</b> (BM25)
+  on description_search (description without accents).
+  Not drawn: Amendment, Official and
+  Supplier:Consortium (MEMBER_OF).
+end note
+
+note bottom of Tender
+  Bids only since 2024-12-31.
+  bidder_count includes natural persons,
+  who have no node.
+end note
+
+note bottom of Contact
+  contact_type: email, phone or address.
+  is_intermediary = supplier_count > umbral_gestor
+  (configuracion.toml). The real value is never
+  stored in clear text.
+end note
+
+note bottom of LegalRepresentative
+  Person: hash. Company: NIT in clear text.
+  No document: its own key per supplier;
+  a name never links suppliers.
+end note
+
+note bottom of Sanction
+  Shown as "prior sanction record".
+end note
+@enduml

@@ -1,0 +1,12 @@
+# Presentación de consultar_grafo en la interfaz (streamlit/vistas.py, tipo "tabla" con columnas automáticas).
+# Textos en inglés: el jurado del hackathon habla inglés.
+tipo = "tabla"
+titulo = "Cypher query on the graph"
+filas = "filas"
+# Las columnas dependen de la consulta: se muestran todas, en su orden.
+columnas = "auto"
+# La consulta se muestra en un bloque de código, no en el título del desplegable.
+mostrar_argumento = "cypher"
+lenguaje = "cypher"
+vacio = "The query returned no rows."
+truncado = "Showing the first rows; the query returned more."

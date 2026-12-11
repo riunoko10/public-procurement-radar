@@ -1,0 +1,4 @@
+*
+!.gitignore
+# Copia compacta del grafo (relate clone), para que el proyecto corra recién clonado
+!radar.rl

@@ -1,0 +1,45 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache/
+
+# Virtual environments
+.venv
+
+# Datos crudos (PLAN: fuera del repositorio); limpio y grafo tienen su propio .gitignore
+datos/crudo/
+
+# Notas de trabajo, borradores de Devpost y del video, cuadernos de exploración
+docs/notas/
+*.ipynb
+
+# Claves locales
+.env
+.env.*
+
+# Configuración local de Claude Code
+.claude/settings.local.json
+
+# Fuera del repositorio publicado (quedan en disco; el historial completo está en la rama
+# local historial-completo). El repo lleva solo lo necesario para ejecutar el radar.
+CLAUDE.md
+.claude/
+README.es.md
+docs/PLAN.md
+docs/*.pdf
+ingesta/*
+!ingesta/__init__.py
+!ingesta/normalizar.py
+grafo/cargar.py
+grafo/verificar.py
+grafo/prueba_humo.py
+datos/*
+!datos/grafo/
+tests/.gitkeep
+tests/test_carga.py
+tests/test_limpiar.py
+tests/test_privacidad.py
